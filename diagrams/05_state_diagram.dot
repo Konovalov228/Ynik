@@ -1,1 +1,7 @@
-digraph G { graph [rankdir=LR,label="Диаграмма состояний документа",labelloc=t,fontsize=20]; node [shape=box,style="rounded,filled",fillcolor="#EAF2F8",fontname="Arial"]; start[shape=circle,label=""]; draft[label="Черновик"]; reg[label="Зарегистрирован"]; review[label="На рассмотрении"]; exec[label="На исполнении"]; appr[label="На согласовании"]; signed[label="Подписан"]; sent[label="Отправлен"]; done[label="Исполнен"]; arch[label="В архиве"]; start->draft; draft->reg[label="регистрация"]; reg->review[label="передача"]; review->exec[label="резолюция"]; exec->appr[label="проект ответа"]; appr->exec[label="доработка"]; appr->signed[label="согласовано"]; signed->sent[label="отправка"]; exec->done[label="без ответа"]; sent->done[label="отправка зафиксирована"]; done->arch[label="включение в дело"]; }
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=".2",nodesep=".18",ranksep=".2",fontname="Arial",label="Диаграмма состояний документа",labelloc=t,fontsize=17];
+node [shape=box,style="rounded,filled",fillcolor="#EAF2F8",color="#355C7D",fontname="Arial",fontsize=10,margin=".14,.08"];
+edge [color="#526777",fontname="Arial",fontsize=8,arrowsize=.65];
+s[shape=circle,label="",width=.16,fillcolor="#2E4053",color="#2E4053"]; a[label="Черновик"]; b[label="Зарегистрирован"]; c[label="На рассмотрении"]; d[label="На исполнении"]; e[label="На согласовании",fillcolor="#FCF3CF"]; f[label="Подписан и отправлен"]; g[label="Исполнен"]; h[label="В архиве",fillcolor="#D5F5E3"];
+s->a->b[label="регистрация"]; b->c[label="передача"]; c->d[label="резолюция"]; d->e[label="проект ответа"]; e->d[label="доработка"]; e->f[label="согласовано"]; f->g[label="отправка"]; d->g[label="без ответа"]; g->h[label="включение в дело"];
+}
